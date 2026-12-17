@@ -3,310 +3,150 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elena Vance — Art Portfolio</title>
+  <title>Art Portfolio</title>
   <style>
-    :root {
-      --bg: #faf9f6;
-      --text: #18181b;
-      --muted: #64646b;
-      --border: #e4e4e7;
-      --accent: #18181b;
-      --card-bg: #ffffff;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 2.5rem 1.25rem 4rem;
+      background: #fafafa;
+      padding: 1rem;
+      font-family: system-ui, sans-serif;
     }
 
-    .container {
-      max-width: 1120px;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.75rem;
+      max-width: 1200px;
       margin: 0 auto;
     }
 
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1.5rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    h1 {
-      font-size: clamp(1.75rem, 3vw, 2.5rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    .bio {
-      max-width: 52ch;
-      color: var(--muted);
-      margin-top: 0.4rem;
-    }
-
-    .contact a {
-      color: var(--text);
-      text-decoration: none;
-      border-bottom: 1px solid var(--text);
-      padding-bottom: 2px;
-      font-size: 0.95rem;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin: 1.75rem 0;
-    }
-
-    .filter-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 0.45rem 0.9rem;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.875rem;
-      transition: all 0.15s ease;
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .artwork {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .artwork:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
-    }
-
-    .artwork img {
+    .grid img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
       display: block;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: opacity 0.15s ease;
     }
 
-    .artwork-meta {
-      padding: 0.9rem 1rem;
+    .grid img:hover {
+      opacity: 0.85;
     }
 
-    .artwork-title {
-      font-weight: 600;
-      font-size: 1rem;
-    }
-
-    .artwork-details {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 0.2rem;
-    }
-
-    /* Lightbox */
-    .lightbox {
+    /* Slideshow */
+    .slideshow {
       position: fixed;
       inset: 0;
-      background: rgba(12, 12, 14, 0.88);
+      background: rgba(0, 0, 0, 0.92);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
       z-index: 100;
     }
 
-    .lightbox.open {
+    .slideshow.open {
       display: flex;
     }
 
-    .lightbox-content {
-      max-width: 900px;
-      width: 100%;
-      color: #fff;
+    .slideshow img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
     }
 
-    .lightbox-content img {
-      max-height: 75vh;
-      max-width: 100%;
-      width: auto;
-      margin: 0 auto;
-      display: block;
-      border-radius: 6px;
-    }
-
-    .lightbox-caption {
-      margin-top: 0.9rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .lightbox-caption span {
-      color: #d4d4d8;
-      font-size: 0.9rem;
-    }
-
-    .close-btn {
+    .btn {
       position: fixed;
-      top: 1.25rem;
-      right: 1.5rem;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.15);
       color: #fff;
       border: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      font-size: 1.4rem;
       cursor: pointer;
+      font-size: 1.5rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn:hover { background: rgba(255, 255, 255, 0.28); }
+    .close { top: 1rem; right: 1rem; }
+    .prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+    .next { right: 1rem; top: 50%; transform: translateY(-50%); }
+
+    .counter {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #d4d4d8;
+      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Elena Vance</h1>
-        <p class="bio">Illustrator and painter exploring quiet landscapes, light, and printmaking. Available for commissions and exhibitions.</p>
-      </div>
-      <div class="contact">
-        <a href="mailto:hello@example.com">hello@example.com</a>
-      </div>
-    </header>
+  <div class="grid" id="grid"></div>
 
-    <div class="filters" id="filters"></div>
-    <main class="gallery" id="gallery"></main>
-  </div>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-    <button class="close-btn" id="closeLightbox" aria-label="Close preview">&times;</button>
-    <div class="lightbox-content">
-      <img id="lightboxImg" src="" alt="" />
-      <div class="lightbox-caption">
-        <div>
-          <strong id="lightboxTitle"></strong>
-          <div id="lightboxMeta"></div>
-        </div>
-        <span id="lightboxYear"></span>
-      </div>
-    </div>
+  <div class="slideshow" id="slideshow" role="dialog" aria-modal="true">
+    <button class="btn close" id="close" aria-label="Close">&times;</button>
+    <button class="btn prev" id="prev" aria-label="Previous image">&#8249;</button>
+    <img id="slideImg" src="" alt="" />
+    <button class="btn next" id="next" aria-label="Next image">&#8250;</button>
+    <div class="counter" id="counter"></div>
   </div>
 
   <script>
-    // Replace these items with your own artworks in ./images/
-    const ARTWORKS = [
-      {
-        title: "Low Tide at Dusk",
-        medium: "Oil on Linen",
-        dimensions: "60 × 80 cm",
-        year: "2026",
-        category: "Painting",
-        src: "images/low-tide.jpg"
-      },
-      {
-        title: "Glasshouse Study II",
-        medium: "Watercolor & Ink",
-        dimensions: "30 × 40 cm",
-        year: "2025",
-        category: "Works on Paper",
-        src: "images/glasshouse.jpg"
-      },
-      {
-        title: "Night Train Platform",
-        medium: "Digital Illustration",
-        dimensions: "2400 × 1800 px",
-        year: "2025",
-        category: "Digital",
-        src: "images/night-train.jpg"
-      }
+    // List the filenames inside your 'images/' folder here
+    const IMAGES = [
+      "1amcoveralt.png",
+      "X1.png",
+      "new2.png",
+      "space.png"
     ];
 
-    const categories = ["All", ...new Set(ARTWORKS.map(a => a.category))];
-    let activeCategory = "All";
+    const grid = document.getElementById("grid");
+    const slideshow = document.getElementById("slideshow");
+    const slideImg = document.getElementById("slideImg");
+    const counter = document.getElementById("counter");
+    let currentIndex = 0;
 
-    const filtersEl = document.getElementById("filters");
-    const galleryEl = document.getElementById("gallery");
-    const lightbox = document.getElementById("lightbox");
+    IMAGES.forEach((file, index) => {
+      const img = document.createElement("img");
+      img.src = `images/${file}`;
+      img.alt = file;
+      img.loading = "lazy";
+      img.onclick = () => openSlide(index);
+      grid.appendChild(img);
+    });
 
-    function renderFilters() {
-      filtersEl.innerHTML = "";
-      categories.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.className = `filter-btn ${cat === activeCategory ? "active" : ""}`;
-        btn.textContent = cat;
-        btn.onclick = () => {
-          activeCategory = cat;
-          renderFilters();
-          renderGallery();
-        };
-        filtersEl.appendChild(btn);
-      });
+    function openSlide(index) {
+      currentIndex = (index + IMAGES.length) % IMAGES.length;
+      slideImg.src = `images/${IMAGES[currentIndex]}`;
+      slideImg.alt = IMAGES[currentIndex];
+      counter.textContent = `${currentIndex + 1} / ${IMAGES.length}`;
+      slideshow.classList.add("open");
     }
 
-    function renderGallery() {
-      galleryEl.innerHTML = "";
-      const visible = activeCategory === "All"
-        ? ARTWORKS
-        : ARTWORKS.filter(a => a.category === activeCategory);
-
-      visible.forEach(art => {
-        const card = document.createElement("article");
-        card.className = "artwork";
-        card.innerHTML = `
-          <img src="${art.src}" alt="${art.title} — ${art.medium}" loading="lazy" />
-          <div class="artwork-meta">
-            <div class="artwork-title">${art.title}</div>
-            <div class="artwork-details">${art.medium} · ${art.year}</div>
-          </div>
-        `;
-        card.onclick = () => openLightbox(art);
-        galleryEl.appendChild(card);
-      });
+    function closeSlide() {
+      slideshow.classList.remove("open");
     }
 
-    function openLightbox(art) {
-      document.getElementById("lightboxImg").src = art.src;
-      document.getElementById("lightboxImg").alt = art.title;
-      document.getElementById("lightboxTitle").textContent = art.title;
-      document.getElementById("lightboxMeta").textContent = `${art.medium} — ${art.dimensions}`;
-      document.getElementById("lightboxYear").textContent = art.year;
-      lightbox.classList.add("open");
-    }
+    document.getElementById("close").onclick = closeSlide;
+    document.getElementById("prev").onclick = () => openSlide(currentIndex - 1);
+    document.getElementById("next").onclick = () => openSlide(currentIndex + 1);
 
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-    }
+    slideshow.onclick = (e) => {
+      if (e.target === slideshow) closeSlide();
+    };
 
-    document.getElementById("closeLightbox").onclick = closeLightbox;
-    lightbox.onclick = (e) => { if (e.target === lightbox) closeLightbox(); };
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
-
-    renderFilters();
-    renderGallery();
+    document.addEventListener("keydown", (e) => {
+      if (!slideshow.classList.contains("open")) return;
+      if (e.key === "Escape") closeSlide();
+      if (e.key === "ArrowLeft") openSlide(currentIndex - 1);
+      if (e.key === "ArrowRight") openSlide(currentIndex + 1);
+    });
   </script>
 </body>
 </html>
